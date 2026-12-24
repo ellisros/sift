@@ -48,8 +48,8 @@
   .selected { background: var(--raised); box-shadow: inset 0 0 0 1px var(--blue); }
   label:has(:focus-visible) { outline: 2px solid var(--blue-hover); outline-offset: 1px; }
   input { position: absolute; opacity: 0; }
-  .name { font-weight: 580; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  small { font-size: 11.5px; font-weight: 440; font-stretch: 90%; color: var(--faint); }
+  .name { font-weight: 580; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+  small { white-space: nowrap; font-size: 11.5px; font-weight: 440; font-stretch: 90%; color: var(--faint); }
   .off { pointer-events: none; }
   .off .name { color: var(--faint); font-weight: 480; }
   .off :is(.stems, .bars) { opacity: 0.55; }

@@ -23,6 +23,13 @@ const step = (text) => console.log(new Date().toISOString().slice(11, 19), text)
 const picks = (path) => app.evaluate(({ dialog }, p) => { dialog.showOpenDialog = async () => ({ filePaths: [p] }) }, path)
 const pcm = (path) => { const b = execFileSync('ffmpeg', ['-v', 'error', '-i', path, '-ac', '2', '-f', 'f32le', '-'], { maxBuffer: 1 << 30 }); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)) }
 
+// an error in the app would otherwise leave the long waits below hanging
+w.waitForSelector('.notice.error', { timeout: 0 }).then(async (el) => {
+  console.error('the app showed an error:', await el.innerText())
+  app.process().kill()
+  process.exit(1)
+}, () => {})
+
 try {
   await picks(song)
   await w.click('text=Browse files')

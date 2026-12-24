@@ -14,7 +14,7 @@ Needs Node 22 and ffmpeg on PATH.
 npm install
 npm start          # run the app
 npm test           # quick checks
-npm run dist:win   # Windows installer in release/, works from Windows or Linux
+npm run dist:win   # Windows installer in release/ (building on Linux also needs a working wine)
 ```
 
 `node test/e2e.mjs <song> <data dir> <screenshot dir>` drives the real app through a real separation, 2 GB download included.
