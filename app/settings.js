@@ -7,7 +7,7 @@ const RULES = {
   outputDevice: ['default', (v) => typeof v === 'string'],
   volume: [1, (v) => v >= 0 && v <= 1],
   processor: ['auto', (v) => ['auto', 'cpu'].includes(v)],
-  gpu: [undefined, (v) => v === null || Number.isInteger(v)], // measured on first use
+  gpu: [undefined, (v) => v == null || Number.isInteger(v)], // undefined: measure on the next separation
   exportFormat: ['wav', (v) => ['wav', 'flac', 'mp3'].includes(v)],
   exportQuality: [{ wav: 24, flac: 24, mp3: 320 }, (v) => v && [16, 24, 32].includes(v.wav) && [16, 24].includes(v.flac) && [320, 256, 192].includes(v.mp3)],
   exportFolder: [null, (v) => v === null || typeof v === 'string'],

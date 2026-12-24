@@ -68,6 +68,7 @@ export async function separate({ project, mode, models, settings, signal, onProg
       if (gpu === null) throw error
       // Out of video memory or a driver fault: passes already finished are kept, the rest run on the CPU.
       log(`gpu run failed, continuing on the cpu: ${error.message}`)
+      await settings.set({ gpu: undefined }) // the card may have changed, so measure again next time
       await run('cpu')
     }
 

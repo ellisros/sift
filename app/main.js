@@ -193,7 +193,8 @@ handle('export', ({ stems, mix, format, quality, folder }) => exclusive('export'
 handle('settings', async (changes) => {
   if (changes) {
     if ('gpu' in changes || 'recent' in changes && changes.recent.length) throw new Error('not settable')
-    await settings.set(changes)
+    // choosing automatic again measures again, for a new card or driver
+    await settings.set(changes.processor === 'auto' ? { ...changes, gpu: undefined } : changes)
     if ('scale' in changes) win.webContents.setZoomFactor(changes.scale)
   }
   const { gpu, ...rest } = settings.values

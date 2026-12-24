@@ -26,9 +26,7 @@ export async function findGpu() {
     try {
       const speedup = cpu / (await time(id))
       if (speedup > best.speedup) best = { gpu: id, speedup }
-    } catch {
-      break // no adapter with this number
-    }
+    } catch {} // no adapter with this number, or one too old: a later one may still work
   }
   return best
 }
