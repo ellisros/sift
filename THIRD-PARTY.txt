@@ -1,0 +1,47 @@
+This is a personal build of sift. and is not for distribution.
+
+SEPARATION MODELS
+Downloaded from their authors' pages and run unmodified on this computer.
+
+BS-RoFormer ft1, by anvuew. GPL-3.0.
+https://huggingface.co/anvuew/BS-RoFormer
+
+Mel-Band RoFormer deux, by becruily. CC BY-NC 4.0: non-commercial use only.
+https://huggingface.co/becruily/mel-band-roformer-deux
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Mel-Band RoFormer vocfv7beta3 and inst Flowers V10, by Gabox. No licence stated.
+https://huggingface.co/GaboxR67/MelBandRoformers
+
+The network code these run on derives from BS-RoFormer, Copyright (c) 2023 Phil Wang, and Music-Source-Separation-Training,
+Copyright (c) 2024 Roman Solovyev (ZFTurbo), both under the MIT License. The architectures were published by Wei-Tsung Lu,
+Ju-Chiang Wang, Qiuqiang Kong, Yun-Ning Hung, Minz Won, Ke Chen and Xuchen Song.
+
+SOFTWARE
+Electron. Copyright (c) Electron contributors, Copyright (c) 2013-2020 GitHub Inc. MIT License. Its full notices, and
+Chromium's, are in LICENSE.electron.txt and LICENSES.chromium.html in the folder sift. is installed in.
+
+ONNX Runtime. Copyright (c) Microsoft Corporation. MIT License.
+DirectML. Copyright (c) Microsoft Corporation. Microsoft Software License Terms.
+
+FFmpeg. Copyright (c) the FFmpeg developers. GNU Lesser General Public License. sift. runs it as a separate, unmodified
+program, which you can replace in resources/ffmpeg. Source: https://ffmpeg.org and
+https://github.com/BtbN/FFmpeg-Builds
+
+LAME, included in FFmpeg. Copyright (c) the LAME developers. GNU Library General Public License. https://lame.sourceforge.io
+
+Svelte. Copyright (c) 2016-2026 Svelte contributors. MIT License.
+Mona Sans. Copyright (c) 2023 GitHub Inc. SIL Open Font License 1.1. https://openfontlicense.org
+
+THE MIT LICENSE
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

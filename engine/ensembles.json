@@ -1,0 +1,106 @@
+{
+  "models": {
+    "ft1": {
+      "url": "https://huggingface.co/anvuew/BS-RoFormer/resolve/24988f47270cb3529b62c4f3bbb8234f4586de9b/bs_roformer_ft1_anvuew_sdr_12.55.ckpt",
+      "sha256": "60347271e8493fdff28ef558c3b2297afb869a1f4462594ed548038264bec395",
+      "bytes": 204493312,
+      "run": {
+        "frames": 690,
+        "hop": 512,
+        "normalized": false,
+        "overlap": 2,
+        "stems": [
+          "vocals"
+        ],
+        "cost": 1
+      }
+    },
+    "voc7": {
+      "url": "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/melbandroformers/experimental/vocfv7beta3.ckpt",
+      "sha256": "45463b0051651b7ed15677cc41f21bd384d66796938f46955617bf6f1d661988",
+      "bytes": 913030778,
+      "run": {
+        "frames": 801,
+        "hop": 441,
+        "normalized": false,
+        "overlap": 2,
+        "stems": [
+          "vocals"
+        ],
+        "cost": 1
+      }
+    },
+    "deux": {
+      "url": "https://huggingface.co/becruily/mel-band-roformer-deux/resolve/40817a605358ef4ddd99eb49aa6578f35f94080c/becruily_deux.ckpt",
+      "sha256": "10255c02295bf3e3865d4ee50ff752d7b19b124ed5fd93b147babc4333eda3aa",
+      "bytes": 435006815,
+      "run": {
+        "frames": 801,
+        "hop": 441,
+        "normalized": false,
+        "overlap": 2,
+        "stems": [
+          "vocals",
+          "music"
+        ],
+        "cost": 1
+      }
+    },
+    "flowers": {
+      "url": "https://huggingface.co/GaboxR67/MelBandRoformers/resolve/7860d31d8cc1c73b46c1cbdc2b497210c97478ae/melbandroformers/instrumental/inst_gaboxFlowersV10.ckpt",
+      "sha256": "fe3aa51927beb60ff345b8b672c11760fb8bdaa6039d8c61631416a5b4f7a047",
+      "bytes": 489571079,
+      "run": {
+        "frames": 801,
+        "hop": 441,
+        "normalized": true,
+        "overlap": 2,
+        "stems": [
+          "music"
+        ],
+        "cost": 1
+      }
+    }
+  },
+  "modes": {
+    "vocals": {
+      "models": [
+        "ft1",
+        "voc7",
+        "deux",
+        "flowers"
+      ],
+      "blend": [
+        {
+          "from": "ft1.vocals",
+          "weight": 0.4
+        },
+        {
+          "from": "voc7.vocals",
+          "weight": 0.2
+        },
+        {
+          "from": "deux.vocals",
+          "weight": 0.2
+        },
+        {
+          "from": "flowers.music",
+          "weight": 0.2,
+          "invert": true
+        }
+      ],
+      "stems": [
+        {
+          "id": "music",
+          "name": "Music",
+          "from": "rest"
+        },
+        {
+          "id": "vocals",
+          "name": "Vocals",
+          "from": "target"
+        }
+      ]
+    }
+  }
+}
