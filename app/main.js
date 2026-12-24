@@ -233,7 +233,7 @@ async function createWindow() {
   win.once('ready-to-show', () => { win.webContents.setZoomFactor(settings.values.scale); win.show() })
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   win.webContents.on('will-navigate', (e) => e.preventDefault())
-  win.webContents.on('render-process-gone', (_, { reason }) => { log(`interface stopped: ${reason}`); win.reload() })
+  win.webContents.on('render-process-gone', (_, { reason }) => { log(`interface stopped: ${reason}`); stopTask(); win.reload() })
   let closing = false
   win.on('close', (event) => {
     if (closing) return

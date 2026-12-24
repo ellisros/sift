@@ -9,7 +9,7 @@
   let busy = $state(null)
   const FORMATS = [['wav', 'WAV'], ['flac', 'FLAC'], ['mp3', 'MP3']]
   const QUALITY = { wav: [[16, '16-bit'], [24, '24-bit'], [32, '32-bit float']], flac: [[16, '16-bit'], [24, '24-bit']], mp3: [[320, '320 kbps'], [256, '256 kbps'], [192, '192 kbps']] }
-  on('export', (p) => { if (busy) busy = p })
+  $effect(() => on('export', (p) => { if (busy) busy = p }))
 
   async function save(close) {
     busy = { index: 0, count: keys.length }

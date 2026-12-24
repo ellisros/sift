@@ -7,7 +7,7 @@
   let getting = $state(null) // { mode, received, total }
   let modes = $derived(MODES.filter((m) => m.id in app.available))
   let everything = $derived(modes.every((m) => app.models.modes[m.id]?.ready))
-  on('download', (p) => { if (getting) getting = { ...getting, ...p } })
+  $effect(() => on('download', (p) => { if (getting) getting = { ...getting, ...p } }))
 
   $effect(() => {
     call('about').then((a) => { about = a })

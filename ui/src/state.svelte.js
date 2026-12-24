@@ -3,7 +3,7 @@ import { Player } from './player.js'
 
 // One colour per kind of sound, everywhere it appears.
 export const COLOURS = {
-  original: '#aeb6c1', vocals: '#ff7663', lead: '#ff7663', backing: '#ffb8a0', music: '#2ed3b3', drums: '#f0bf4c', bass: '#a384ff',
+  original: '#aeb6c1', vocals: '#ff6b82', lead: '#ff6b82', backing: '#ffadb8', music: '#2ed3b3', drums: '#f0bf4c', bass: '#a384ff',
   guitar: '#f08b45', piano: '#86cdfa', strings: '#e67ab8', wind: '#93cc62', other: '#8d97a5',
 }
 

@@ -66,7 +66,7 @@ try {
   await picks(out)
   await w.click('text=Export all')
   await w.click('dialog >> text=Change')
-  await w.click('dialog >> text=WAV')
+  await w.click('dialog .format >> text=WAV')
   await w.selectOption('dialog select', { label: '32-bit float' })
   await shot('export')
   await w.click('dialog >> text=Export 2 stems')
